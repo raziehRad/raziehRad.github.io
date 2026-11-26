@@ -11,6 +11,14 @@ function appendTechnologies(list, technologies) {
   technologies.forEach(technology => list.append(createElement("li", "", technology)));
 }
 
+function createExternalProjectLink(url, label) {
+  const link = createElement("a", "button secondary", label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
 function createProjectIcon(project, assetPrefix) {
   const icon = createElement("img", "project-icon");
   icon.alt = `${project.title} game icon`;
@@ -72,6 +80,11 @@ function renderProjects() {
       if (project.icon) link.append(media);
       link.append(copy);
       card.append(link);
+      if (project.storeUrl) {
+        const download = createElement("div", "project-download");
+        download.append(createExternalProjectLink(project.storeUrl, project.storeLabel || "View Store Page"));
+        card.append(download);
+      }
       list.append(card);
     });
   }
@@ -87,7 +100,7 @@ function renderProjects() {
   detail.querySelector("[data-project-title]").textContent = project.title;
   detail.querySelector("[data-project-overview]").textContent = project.overview;
   detail.querySelector("[data-project-category]").textContent = project.category;
-  for (const key of ["platform", "role", "status"]) {
+  for (const key of ["platform", "role", "status", "version"]) {
     if (!project[key]) continue;
     const fact = createElement("div");
     fact.append(createElement("dt", "", key[0].toUpperCase() + key.slice(1)),
@@ -100,17 +113,13 @@ function renderProjects() {
   const actions = detail.querySelector("[data-project-actions]");
   const destinations = [
     [project.githubUrl, "View Source Code"],
-    [project.storeUrl, "View Store Page"],
+    [project.storeUrl, project.storeLabel || "View Store Page"],
     [project.playUrl, "Play Game"],
     [project.videoUrl, "Watch Gameplay"]
   ];
   for (const [url, label] of destinations) {
     if (!url) continue;
-    const link = createElement("a", "button secondary", label);
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    actions.append(link);
+    actions.append(createExternalProjectLink(url, label));
   }
   renderProjectGallery(project, detail, assetPrefix);
 }

@@ -74,6 +74,8 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; }
 .project-card { max-width: 47rem; min-width: 0; }
+.project-card:has(.project-download) .project-link { height: auto; }
+.project-download { margin-top: .75rem; }
 .project-link {
   display: block; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: .9rem;
   background: var(--card); color: var(--text); text-decoration: none;
